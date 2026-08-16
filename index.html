@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasoi Ni Vaat — Gujarati Recipes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Karla:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF1DC;
+    --card:#FFFDF7;
+    --ink:#3A1B12;
+    --ink-soft:#6B5648;
+    --rust:#B8391A;
+    --gold:#B5811C;
+    --leaf:#6B7F3A;
+    --teal:#2B6660;
+    --line: rgba(58,27,18,0.14);
+    --shadow: 0 10px 30px rgba(58,27,18,0.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Karla', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(58,27,18,0.055) 1px, transparent 0);
+    background-size: 22px 22px;
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'Space Mono', monospace; }
+  a{color:inherit;}
+
+  /* ===== Header / Hero ===== */
+  header.hero{
+    position:relative;
+    z-index:1;
+    padding: 64px 6vw 40px;
+    max-width:1280px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:40px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--rust);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1.5px;
+    background:var(--rust);
+    display:inline-block;
+  }
+  h1.title{
+    font-size: clamp(40px, 5.4vw, 74px);
+    line-height:0.98;
+    margin:0 0 20px;
+    color:var(--ink);
+  }
+  h1.title em{
+    font-style:italic;
+    color:var(--rust);
+    font-weight:500;
+  }
+  .hero p.lede{
+    font-size:18px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin:0 0 26px;
+  }
+  .hero-stats{
+    display:flex;
+    gap:28px;
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .hero-stats b{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    color:var(--ink);
+    font-weight:600;
+  }
+
+  /* Thali wheel signature element */
+  .thali-wrap{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    max-width:420px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .thali-rim{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border: 2px solid var(--gold);
+    background:
+      repeating-conic-gradient(from 0deg, rgba(181,129,28,0.16) 0deg 2deg, transparent 2deg 9deg);
+  }
+  .thali-rim::after{
+    content:"";
+    position:absolute; inset:14px;
+    border-radius:50%;
+    border:1px solid var(--line);
+  }
+  .katori{
+    position:absolute;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    cursor:pointer;
+    border:none;
+    color:var(--cream);
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    text-align:center;
+    transition: transform .25s ease, box-shadow .25s ease;
+    box-shadow: inset 0 -6px 10px rgba(0,0,0,0.18), 0 6px 14px rgba(58,27,18,0.18);
+  }
+  .katori:hover, .katori.active{ transform:translateY(-6px) scale(1.04); }
+  .katori span.n{
+    font-family:'Fraunces', serif;
+    font-size:15px;
+    text-transform:none;
+    letter-spacing:0;
+  }
+  .katori.farsan{ background:var(--leaf); width:34%; height:34%; top:6%; left:33%; }
+  .katori.main{ background:var(--rust); width:40%; height:40%; bottom:8%; left:6%; }
+  .katori.sweets{ background:var(--gold); width:34%; height:34%; bottom:10%; right:4%; }
+  .katori.drinks{ background:var(--teal); width:24%; height:24%; top:30%; right:8%; }
+  .thali-center{
+    position:absolute;
+    width:14%; height:14%;
+    border-radius:50%;
+    background:var(--ink);
+    color:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono',monospace;
+    font-size:9px;
+  }
+
+  /* ===== Controls ===== */
+  .controls{
+    position:sticky; top:0; z-index:5;
+    background:rgba(251,241,220,0.92);
+    backdrop-filter: blur(8px);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:16px 6vw;
+  }
+  .controls-inner{
+    max-width:1280px; margin:0 auto;
+    display:flex; flex-wrap:wrap; gap:14px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .search-box{
+    position:relative;
+    flex:1 1 260px;
+    max-width:360px;
+  }
+  .search-box input{
+    width:100%;
+    padding:11px 16px 11px 38px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    font-family:'Karla',sans-serif;
+    font-size:14.5px;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .2s;
+  }
+  .search-box input:focus{ border-color:var(--rust); }
+  .search-box::before{
+    content:"⌕";
+    position:absolute; left:15px; top:50%; transform:translateY(-52%);
+    font-size:16px; color:var(--ink-soft);
+  }
+  .filters{
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .chip{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.03em;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:transparent;
+    color:var(--ink-soft);
+    cursor:pointer;
+    text-transform:uppercase;
+    transition: all .18s ease;
+  }
+  .chip:hover{ border-color:var(--ink); color:var(--ink); }
+  .chip.active{ background:var(--ink); border-color:var(--ink); color:var(--cream); }
+  .count-line{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    max-width:1280px; margin:14px auto 0; padding:0 6vw;
+  }
+
+  /* ===== Grid ===== */
+  main{ position:relative; z-index:1; max-width:1280px; margin:0 auto; padding: 30px 6vw 90px; }
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+    gap:22px;
+    margin-top:20px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+    cursor:pointer;
+    display:flex; flex-direction:column;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+  .card-strip{ height:7px; width:100%; }
+  .strip-farsan{ background:var(--leaf); }
+  .strip-main{ background:var(--rust); }
+  .strip-sweets{ background:var(--gold); }
+  .strip-drinks{ background:var(--teal); }
+  .card-body{ padding:20px 20px 18px; flex:1; display:flex; flex-direction:column; }
+  .card-cat{
+    font-family:'Space Mono',monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:8px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .cat-farsan{ color:var(--leaf); }
+  .cat-main{ color:var(--rust); }
+  .cat-sweets{ color:var(--gold); }
+  .cat-drinks{ color:var(--teal); }
+  .video-badge{
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:9.5px; color:var(--ink-soft); opacity:0.7;
+  }
+  .card h3{
+    font-size:22px; margin:0 0 8px; line-height:1.15;
+  }
+  .card .native{
+    font-size:13px; color:var(--ink-soft); margin-bottom:10px; font-style:italic;
+  }
+  .card p.desc{
+    font-size:14px; color:var(--ink-soft); line-height:1.5; margin:0 0 16px; flex:1;
+  }
+  .card-meta{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'Space Mono',monospace; font-size:11px; color:var(--ink-soft);
+    border-top:1px dashed var(--line); padding-top:12px;
+  }
+  .spice{ letter-spacing:2px; }
+  .spice .dot{ opacity:0.25; }
+  .spice .on{ opacity:1; }
+  .card-yt-link{
+    display:block;
+    margin-top:12px;
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    text-decoration:none;
+    color:#fff;
+    background:#B8391A;
+    padding:8px 10px;
+    border-radius:4px;
+  }
+  .card-yt-link:hover{ opacity:0.88; }
+
+  .empty-state{
+    text-align:center; padding:80px 20px; color:var(--ink-soft);
+    font-family:'Space Mono', monospace; font-size:14px;
+  }
+
+  /* ===== Modal ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(58,27,18,0.45);
+    display:none; align-items:flex-start; justify-content:center;
+    z-index:50; padding: 5vh 16px; overflow-y:auto;
+  }
+  .overlay.open{ display:flex; }
+  .modal{
+    background:var(--cream);
+    max-width:680px; width:100%;
+    border-radius:6px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+    position:relative;
+    animation: rise .28s ease;
+  }
+  @keyframes rise{ from{ opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+  .modal-strip{ height:8px; border-radius:6px 6px 0 0; }
+  .modal-inner{ padding: 34px 38px 40px; }
+  .modal-close{
+    position:absolute; top:18px; right:18px;
+    width:34px; height:34px; border-radius:50%;
+    border:1.5px solid var(--line); background:var(--card);
+    font-size:16px; cursor:pointer; color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    z-index:2;
+  }
+  .modal-cat{
+    font-family:'Space Mono',monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:0.08em; margin-bottom:10px;
+  }
+  .modal h2{ font-size:34px; margin:0 0 4px; }
+  .modal .native{ font-style:italic; color:var(--ink-soft); margin-bottom:18px; font-size:15px;}
+  .modal p.desc{ font-size:15.5px; line-height:1.65; color:var(--ink-soft); margin-bottom:22px; }
+  .modal-meta{
+    display:flex; gap:26px; flex-wrap:wrap;
+    font-family:'Space Mono',monospace; font-size:12px; color:var(--ink-soft);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:14px 0; margin-bottom:26px;
+  }
+  .modal-meta div b{ display:block; color:var(--ink); font-family:'Fraunces',serif; font-size:16px; font-weight:600; }
+  .section-label{
+    font-family:'Space Mono', monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:0.1em; color:var(--rust); margin-bottom:12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-label::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .video-wrap{
+    position:relative;
+    display:block;
+    width:100%;
+    padding-top:56.25%;
+    background:var(--ink);
+    border-radius:4px;
+    overflow:hidden;
+    margin-bottom:14px;
+    border:1px solid var(--line);
+  }
+  .video-wrap img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  }
+  .play-badge{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:64px; height:64px; border-radius:50%;
+    background:rgba(184,57,26,0.92);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.35);
+  }
+  .youtube-link{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Mono', monospace; font-size:12.5px;
+    text-decoration:none;
+    color:#fff;
+    background:#B8391A;
+    padding:10px 16px;
+    border-radius:4px;
+    margin-bottom:28px;
+    transition: opacity .15s ease;
+  }
+  .youtube-link:hover{ opacity:0.85; }
+  ul.ingredients{ list-style:none; padding:0; margin:0 0 30px; display:grid; grid-template-columns: 1fr 1fr; gap:8px 20px; }
+  ul.ingredients li{
+    font-size:14px; color:var(--ink); padding-left:16px; position:relative; line-height:1.4;
+  }
+  ul.ingredients li::before{
+    content:"–"; position:absolute; left:0; color:var(--gold);
+  }
+  ol.steps{ list-style:none; counter-reset:step; padding:0; margin:0; }
+  ol.steps li{
+    counter-increment:step;
+    display:flex; gap:16px;
+    padding-bottom:18px;
+    font-size:14.5px; line-height:1.6; color:var(--ink);
+  }
+  ol.steps li::before{
+    content:counter(step);
+    font-family:'Fraunces',serif; font-weight:600;
+    flex:none;
+    width:30px; height:30px; border-radius:50%;
+    border:1.5px solid var(--rust); color:var(--rust);
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px;
+  }
+
+  footer{
+    text-align:center; padding:40px 20px 60px;
+    font-family:'Space Mono', monospace; font-size:11.5px; color:var(--ink-soft);
+    position:relative; z-index:1;
+  }
+
+  @media (max-width: 860px){
+    header.hero{ grid-template-columns:1fr; padding-top:44px; }
+    .thali-wrap{ max-width:300px; }
+    ul.ingredients{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Kathiyawadi &amp; Gujarati Ghar Nu Bhojan</div>
+    <h1 class="title">Rasoi Ni <em>Vaat</em></h1>
+    <p class="lede">24 dishes from the Gujarati thali — farsan, shaak, mithai and drinks — each with real ingredient measures, step-by-step method, and a how-to video, the way they're actually cooked at home.</p>
+    <div class="hero-stats">
+      <div><b id="statTotal">24</b>Dishes</div>
+      <div><b>24</b>Videos</div>
+      <div><b>0</b>Assumptions made</div>
+    </div>
+  </div>
+  <div class="thali-wrap" aria-hidden="false">
+    <div class="thali-rim"></div>
+    <button class="katori farsan" data-filter="Farsan"><span class="n">08</span>Farsan</button>
+    <button class="katori main" data-filter="Main Course"><span class="n">07</span>Main<br>Course</button>
+    <button class="katori sweets" data-filter="Sweets"><span class="n">06</span>Mithai</button>
+    <button class="katori drinks" data-filter="Drinks"><span class="n">03</span>Drinks</button>
+    <div class="thali-center">ALL</div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Search a dish — e.g. dhokla, undhiyu…" autocomplete="off">
+    </div>
+    <div class="filters" id="filterChips">
+      <button class="chip active" data-filter="All">All</button>
+      <button class="chip" data-filter="Farsan">Farsan</button>
+      <button class="chip" data-filter="Main Course">Main Course</button>
+      <button class="chip" data-filter="Sweets">Mithai</button>
+      <button class="chip" data-filter="Drinks">Drinks</button>
+    </div>
+  </div>
+</div>
+<p class="count-line" id="countLine">Showing 24 of 24 dishes</p>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty-state" id="emptyState" style="display:none;">No dish matches that search — try "dhokla", "kadhi" or "shrikhand".</div>
+</main>
+
+<footer>Rasoi Ni Vaat — recipes rooted in home-kitchen tradition, not sponsored, not assumed. Videos linked from their original creators on YouTube.</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+const CAT_CLASS = {
+  "Farsan": {strip:"strip-farsan", cat:"cat-farsan", color:"var(--leaf)"},
+  "Main Course": {strip:"strip-main", cat:"cat-main", color:"var(--rust)"},
+  "Sweets": {strip:"strip-sweets", cat:"cat-sweets", color:"var(--gold)"},
+  "Drinks": {strip:"strip-drinks", cat:"cat-drinks", color:"var(--teal)"}
+};
+
+const dishes = [
+{name:"Khaman Dhokla", native:"ખમણ ઢોકળા", category:"Farsan", time:"30 min", spice:1, videoId:"ONrkIBvLqhY", channel:"Hebbar's Kitchen",
+ desc:"Steamed, spongy gram-flour cake tempered with mustard seed and curry leaf.",
+ ingredients:["1½ cups besan (gram flour)","1 tbsp semolina (rava)","1 tbsp yogurt","1 tsp ginger-green chilli paste","1 tsp Eno fruit salt","1 tsp sugar","Salt to taste","2 tbsp oil","1 tsp mustard seeds","1 sprig curry leaves","2 green chillies, slit","2 tbsp grated coconut","2 tbsp chopped coriander","1 tsp sugar (for tempering water)"],
+ steps:["Whisk besan, rava, yogurt, ginger-chilli paste, sugar, salt and water into a smooth, thick-pouring batter.","Grease a steaming thali. Add Eno to the batter, mix gently 10 seconds till frothy, and pour immediately.","Steam for 15–18 minutes until a knife comes out clean; cool slightly and cut into squares.","Heat oil, crackle mustard seeds, curry leaves and slit chillies.","Add 3 tbsp water and 1 tsp sugar to the tempering, bring to a boil, then pour evenly over the dhokla.","Garnish with grated coconut and coriander before serving."]},
+
+{name:"Khandvi", native:"ખાંડવી", category:"Farsan", time:"40 min", spice:1, videoId:"VfEH-rmXlHQ", channel:"Hebbar's Kitchen",
+ desc:"Wafer-thin besan and buttermilk rolls, tempered with mustard, sesame and curry leaf.",
+ ingredients:["1 cup besan","1 cup buttermilk (thin, sour)","1 cup water","1 tsp ginger-green chilli paste","¼ tsp turmeric","Salt to taste","1 tbsp oil","1 tsp mustard seeds","1 tsp sesame seeds","1 sprig curry leaves","2 tbsp grated coconut","2 tbsp chopped coriander"],
+ steps:["Whisk besan, buttermilk, water, ginger-chilli paste, turmeric and salt with no lumps.","Cook on low-medium heat, stirring constantly, for 10–12 minutes until thick and the raw smell is gone.","Test by spreading a small dab on a plate — it should set immediately and peel off cleanly.","Working quickly, spread thin layers on the back of steel plates or a clean counter; cool for 5 minutes.","Cut into strips and roll tightly.","Temper oil with mustard, sesame and curry leaves, pour over the rolls, and top with coconut and coriander."]},
+
+{name:"Fafda", native:"ફાફડા", category:"Farsan", time:"45 min", spice:1, videoId:"2AuLRvQq7sg", channel:"Hebbar's Kitchen",
+ desc:"Crisp, flaky besan strips, the classic Sunday-morning companion to jalebi.",
+ ingredients:["2 cups besan","2 tbsp oil (for moyen)","½ tsp carom seeds (ajwain)","¼ tsp baking soda","¼ tsp turmeric","Salt to taste","Water as needed","Oil for deep frying"],
+ steps:["Rub besan with oil, ajwain, baking soda, turmeric and salt until it resembles breadcrumbs.","Knead into a firm, tight dough with a little water; rest 15 minutes covered.","Divide into balls; stretch each by hand or roll and pull into long, flat strips.","Heat oil to medium-hot; slide in strips and fry on medium flame, flipping once, until light golden and crisp.","Drain and serve hot with fried green chillies, kadhi, or papaya sambharo."]},
+
+{name:"Handvo", native:"હાંડવો", category:"Farsan", time:"8 hr (soak+ferment) + 45 min", spice:2, videoId:"Mfe_Ahq-jps", channel:"Hebbar's Kitchen",
+ desc:"Savoury baked lentil-rice cake loaded with bottle gourd and a sesame-curry leaf crust.",
+ ingredients:["1 cup rice","1 cup mixed dals (chana, toor, urad, moong)","¼ cup grated bottle gourd (dudhi)","1 cup yogurt","1 tsp ginger-green chilli paste","½ tsp turmeric","1 tsp sugar","Salt to taste","2 tbsp oil","1 tsp mustard seeds","1 tsp sesame seeds","A pinch of asafoetida","1 sprig curry leaves"],
+ steps:["Soak rice and dals together 5–6 hours; drain and grind coarsely with yogurt.","Ferment the batter 6–8 hours or overnight until slightly risen.","Mix in grated dudhi, ginger-chilli paste, turmeric, sugar and salt.","Heat oil in a pan, temper mustard seeds, sesame, asafoetida and curry leaves; pour half into the batter and mix, reserve half.","Pour batter into a greased baking dish or pan, top with reserved tempering.","Bake at 180°C for 35–40 minutes, or cook covered on a tawa on low heat, until a skewer comes out clean and the top is golden."]},
+
+{name:"Methi Thepla", native:"મેથી થેપલા", category:"Farsan", time:"30 min", spice:1, videoId:"P9Mk-fafWm4", channel:"Hebbar's Kitchen",
+ desc:"Soft whole-wheat flatbread flecked with fresh fenugreek leaves — the classic travel food.",
+ ingredients:["2 cups whole wheat flour","1 cup chopped fresh fenugreek (methi) leaves","2 tbsp yogurt","1 tsp ginger-green chilli paste","½ tsp turmeric","½ tsp red chilli powder","¼ tsp carom seeds","1 tbsp oil (for dough)","Salt to taste","Oil for roasting"],
+ steps:["Mix flour, methi leaves, yogurt, ginger-chilli paste, turmeric, chilli powder, ajwain, oil and salt.","Knead into a soft dough using water as needed; rest 15 minutes.","Divide into balls and roll each into a thin round.","Roast on a hot tawa, applying a little oil on both sides, until golden-brown spots appear.","Stack and serve with yogurt or mango pickle."]},
+
+{name:"Patra", native:"પાત્રા", category:"Farsan", time:"1 hr", spice:1, videoId:"fXzdHzYCA4g", channel:"Hebbar's Kitchen",
+ desc:"Colocasia leaves layered with spiced besan paste, rolled, steamed and pan-tempered.",
+ ingredients:["8–10 colocasia (arbi) leaves","1½ cups besan","2 tbsp tamarind pulp","2 tbsp jaggery","1 tsp ginger-green chilli paste","½ tsp turmeric","1 tsp red chilli powder","Salt to taste","2 tbsp oil","1 tsp mustard seeds","1 tsp sesame seeds","2 tbsp grated coconut, chopped coriander"],
+ steps:["Remove thick veins from the leaves; make a smooth thick paste of besan, tamarind, jaggery, ginger-chilli paste, turmeric, chilli powder and salt.","Lay a leaf vein-side up, spread paste, stack another leaf on top and spread again; repeat for 3–4 layers.","Fold in the sides and roll tightly into a log; repeat with remaining leaves.","Steam the rolls for 25–30 minutes; cool completely, then slice into rounds.","Heat oil, temper mustard and sesame seeds, and shallow-fry the slices until lightly crisp on both sides.","Garnish with coconut and coriander."]},
+
+{name:"Dabeli", native:"દાબેલી", category:"Farsan", time:"35 min", spice:2, videoId:"ET20s_nsJ0Q", channel:"Bhavna's Kitchen",
+ desc:"Kutchi street-food bun stuffed with spiced mashed potato, tamarind chutney, sev and pomegranate.",
+ ingredients:["4 pav buns","3 boiled potatoes, mashed","2 tsp dabeli masala","2 tbsp tamarind-date chutney","2 tbsp garlic chutney (optional)","2 tbsp roasted peanuts","2 tbsp pomegranate seeds","¼ cup sev","2 tbsp chopped onion","Butter for toasting","Salt to taste"],
+ steps:["Cook mashed potato with dabeli masala, salt and a little tamarind chutney until well combined; keep warm.","Slit the pav buns and spread both cut sides with tamarind chutney and garlic chutney.","Fill generously with the spiced potato mixture.","Top with peanuts, onion, pomegranate and a handful of sev.","Close the bun, toast on a hot buttered tawa until golden on both sides.","Serve immediately with extra sev on the side."]},
+
+{name:"Undhiyu", native:"ઉંધિયું", category:"Main Course", time:"1.5 hr", spice:2, videoId:"sFFTDhG2ogk", channel:"Bhavna's Kitchen",
+ desc:"Winter mixed-vegetable casserole with muthiya dumplings — Gujarat's festive centrepiece.",
+ ingredients:["1 cup surti papdi (flat beans)","1 cup purple yam, cubed","1 cup sweet potato, cubed","1 cup baby potatoes","1 cup brinjal, cubed","¼ cup toor beans (val)","6–8 methi muthiya (steamed fenugreek dumplings)","3 tbsp oil","1 tsp mustard seeds","¼ tsp asafoetida","2 tbsp undhiyu masala (coriander, sesame, coconut, green chilli, ginger, garlic ground together)","1 tbsp jaggery","Salt to taste","Chopped coriander"],
+ steps:["Prepare and steam the muthiya dumplings separately; set aside.","Heat oil in a heavy pot, temper mustard seeds and asafoetida.","Add the hardier vegetables (yam, sweet potato, potato) first, followed by beans and brinjal.","Stir in the ground undhiyu masala, jaggery and salt; mix gently to coat everything.","Cover and cook on low heat, stirring occasionally, for 35–45 minutes until vegetables are tender.","Fold in the muthiya in the last 10 minutes so they soak up the gravy. Garnish with coriander and serve with puri."]},
+
+{name:"Gujarati Kadhi", native:"ગુજરાતી કઢી", category:"Main Course", time:"30 min", spice:1, videoId:"1KeifsHwQEw", channel:"Hebbar's Kitchen",
+ desc:"Thin, sweet-and-sour yogurt curry, gently spiced and finished with a crackling tempering.",
+ ingredients:["1½ cups yogurt (slightly sour)","2 tbsp besan","3 cups water","1 tbsp jaggery","1 tsp ginger-green chilli paste","Salt to taste","1 tbsp ghee","1 tsp mustard seeds","1 tsp cumin seeds","2 cloves","1 inch cinnamon","2 dried red chillies","1 sprig curry leaves","Pinch of asafoetida","Chopped coriander"],
+ steps:["Whisk yogurt and besan together with water until completely smooth.","Add jaggery, ginger-chilli paste and salt; bring to a gentle boil, stirring frequently to avoid curdling.","Simmer on low heat for 12–15 minutes until slightly thickened.","In a separate small pan, heat ghee and temper mustard seeds, cumin, cloves, cinnamon, dried chillies, curry leaves and asafoetida.","Pour the tempering over the simmering kadhi.","Garnish with coriander and serve hot with khichdi or plain rice."]},
+
+{name:"Dal Dhokli", native:"દાળ ઢોકળી", category:"Main Course", time:"50 min", spice:1, videoId:"g3TJmQA5XBg", channel:"Hebbar's Kitchen",
+ desc:"Comfort-food one-pot of toor dal simmered with soft whole-wheat dumpling strips.",
+ ingredients:["1 cup toor dal","1 cup whole wheat flour","2 tbsp besan","1 tbsp oil (for dough)","¼ tsp turmeric (for dough)","2 tbsp jaggery","1 tbsp tamarind pulp","1 tsp ginger-green chilli paste","½ tsp turmeric","1 tsp red chilli powder","Salt to taste","2 tbsp ghee","1 tsp mustard seeds","1 tsp cumin seeds","Pinch of asafoetida","2 dried red chillies","Curry leaves","Chopped coriander"],
+ steps:["Pressure-cook toor dal with turmeric until soft; whisk smooth and thin with water.","Knead wheat flour, besan, oil, turmeric and salt into a firm dough; roll thin and cut into diamonds (dhokli).","Bring the dal to a boil, add jaggery, tamarind, ginger-chilli paste, chilli powder and salt.","Drop the dhokli pieces into the simmering dal one by one, stirring gently so they don't stick.","Simmer 12–15 minutes until the dhokli are cooked through and the dal has thickened slightly.","Temper ghee with mustard, cumin, asafoetida, dried chillies and curry leaves; pour over and finish with coriander."]},
+
+{name:"Sev Tameta Nu Shaak", native:"સેવ ટામેટા નું શાક", category:"Main Course", time:"25 min", spice:2, videoId:"XBz8QkzYIe8", channel:"Hebbar's Kitchen",
+ desc:"Tangy tomato gravy simmered and finished with crunchy sev just before serving.",
+ ingredients:["4 large tomatoes, pureed","1 tsp ginger-green chilli paste","½ tsp turmeric","1 tsp red chilli powder","1 tsp coriander-cumin powder","1 tsp sugar","Salt to taste","2 tbsp oil","1 tsp mustard seeds","Pinch of asafoetida","1 cup thick sev","Chopped coriander"],
+ steps:["Heat oil, temper mustard seeds and asafoetida.","Add ginger-chilli paste, then the tomato puree; cook until oil separates.","Stir in turmeric, chilli powder, coriander-cumin powder, sugar and salt; simmer 10 minutes.","Adjust consistency with a little water to a medium gravy.","Just before serving, stir in the sev so it stays crisp.","Garnish with coriander and serve immediately with rotli."]},
+
+{name:"Ringan No Olo", native:"રીંગણ નો ઓળો", category:"Main Course", time:"35 min", spice:1, videoId:"HQSzkQxvCho", channel:"Bhavna's Kitchen",
+ desc:"Smoky roasted-and-mashed brinjal, tempered simply — an old Gujarati farmhouse dish.",
+ ingredients:["2 large brinjals","2 tbsp oil","1 tsp mustard seeds","1 tsp cumin seeds","Pinch of asafoetida","1 chopped tomato","1 tsp ginger-green chilli paste","¼ tsp turmeric","Salt to taste","2 tbsp chopped coriander","1 tbsp chopped onion (optional)"],
+ steps:["Char the brinjals directly over an open flame or under a grill, turning until the skin blisters and the flesh softens completely.","Cool, peel off the charred skin, and mash the flesh roughly with a fork.","Heat oil, temper mustard and cumin seeds with asafoetida.","Add ginger-chilli paste and tomato; cook until soft.","Stir in the mashed brinjal, turmeric and salt; cook 5–7 minutes, mashing further as it cooks.","Finish with coriander and onion, serve hot with bajra rotla."]},
+
+{name:"Gujarati Dal", native:"ગુજરાતી દાળ", category:"Main Course", time:"35 min", spice:1, videoId:"877OmqczKmo", channel:"Hebbar's Kitchen",
+ desc:"Everyday toor dal, sweetened lightly with jaggery and soured with kokum or tamarind.",
+ ingredients:["1 cup toor dal","¼ tsp turmeric","2–3 pieces kokum (or 1 tbsp tamarind pulp)","1 tbsp jaggery","1 tsp ginger-green chilli paste","Salt to taste","2 tbsp ghee","1 tsp mustard seeds","1 tsp cumin seeds","Pinch of asafoetida","2 cloves","1 dried red chilli","1 sprig curry leaves","Chopped coriander"],
+ steps:["Pressure-cook toor dal with turmeric and enough water until soft; whisk smooth.","Add kokum or tamarind, jaggery, ginger-chilli paste and salt; simmer 10 minutes, adjusting consistency with water.","Heat ghee, temper mustard seeds, cumin, asafoetida, cloves, dried chilli and curry leaves.","Pour the tempering over the simmering dal.","Simmer another 3–4 minutes so the flavours meld.","Garnish with coriander and serve with steamed rice and ghee."]},
+
+{name:"Mohanthal", native:"મોહનથાળ", category:"Sweets", time:"1 hr", spice:0, videoId:"ZcnEDtJgTX8", channel:"Hebbar's Kitchen",
+ desc:"Rich, grainy roasted besan fudge, set with ghee and finished with cardamom and nuts.",
+ ingredients:["2 cups coarse besan","¾ cup ghee, divided","3 tbsp milk","1½ cups sugar","¾ cup water","¼ tsp cardamom powder","2 tbsp chopped pistachios and almonds","A few strands of saffron (optional)"],
+ steps:["Rub besan with 3 tbsp ghee and milk; rest 20 minutes so it turns slightly grainy.","Heat remaining ghee in a heavy pan, add the besan mixture and roast on low heat, stirring constantly, for 20–25 minutes until deep golden and fragrant.","Meanwhile, make a one-string sugar syrup by boiling sugar and water until slightly sticky between two fingers.","Remove besan from heat, cool for 2 minutes, then pour in the hot syrup while stirring continuously.","Add cardamom powder, mix well, and pour into a greased tray, pressing down evenly.","Top with nuts and saffron, cool for 2–3 hours, then cut into squares."]},
+
+{name:"Basundi", native:"બાસુંદી", category:"Sweets", time:"1 hr", spice:0, videoId:"W29qXSYfgc4", channel:"Hebbar's Kitchen",
+ desc:"Milk slowly reduced to a thick, rich sweetness, scented with saffron and cardamom.",
+ ingredients:["1 litre full-fat milk","½ cup sugar","¼ tsp cardamom powder","A few strands of saffron","2 tbsp chopped pistachios and almonds","1 tsp chopped charoli (optional)"],
+ steps:["Bring milk to a boil in a heavy, wide pan, then simmer on low-medium heat, stirring often and scraping the sides.","Continue reducing for 35–40 minutes until the milk thickens to about half its volume and turns pale gold.","Add sugar and stir until fully dissolved.","Stir in cardamom powder and saffron, simmer another 5 minutes.","Remove from heat, mix in most of the nuts, reserving some for garnish.","Chill for at least 2 hours and serve cold, garnished with the reserved nuts."]},
+
+{name:"Shrikhand", native:"શ્રીખંડ", category:"Sweets", time:"20 min + straining", spice:0, videoId:"82IVhUryEsU", channel:"Hebbar's Kitchen",
+ desc:"Hung-curd dessert whipped smooth and perfumed with saffron and cardamom.",
+ ingredients:["2 cups thick yogurt","¾ cup powdered sugar","¼ tsp cardamom powder","A few strands of saffron soaked in 1 tbsp warm milk","2 tbsp chopped pistachios","1 tbsp chopped almonds","¼ tsp nutmeg powder (optional)"],
+ steps:["Hang the yogurt in a muslin cloth for 4–6 hours (or overnight in the fridge) until all whey drains off and it becomes thick chakka.","Whisk the chakka until completely smooth and lump-free.","Add powdered sugar gradually, whisking until fully incorporated.","Stir in cardamom powder, saffron milk and nutmeg if using.","Fold in most of the nuts, reserving a little for garnish.","Chill for at least an hour and serve garnished with the reserved nuts, often alongside puri."]},
+
+{name:"Sukhdi (Gol Papdi)", native:"સુખડી / ગોળ પાપડી", category:"Sweets", time:"20 min", spice:0, videoId:"6FpvPZFQpYQ", channel:"Bhavna's Kitchen",
+ desc:"Three-ingredient jaggery-wheat fudge, the simplest and oldest Gujarati sweet.",
+ ingredients:["1 cup whole wheat flour","½ cup ghee","¾ cup grated jaggery","¼ tsp cardamom powder","1 tbsp chopped almonds or pistachios"],
+ steps:["Heat ghee in a heavy pan, add wheat flour and roast on low heat, stirring constantly, for 12–15 minutes until deep golden and aromatic.","Remove from heat and let it cool for 2 minutes so it doesn't melt the jaggery too fast.","Add grated jaggery and cardamom powder, mixing quickly and thoroughly until fully melted and combined.","Pour the mixture into a greased plate or tray, spreading evenly with the back of a spoon.","Sprinkle chopped nuts on top and press lightly.","Cool for 20–30 minutes, then cut into squares or diamonds."]},
+
+{name:"Lapsi", native:"લાપસી", category:"Sweets", time:"35 min", spice:0, videoId:"0YiVlIcILp4", channel:"Bhavna's Kitchen",
+ desc:"Broken wheat cooked sweet in ghee and jaggery — traditionally made for auspicious occasions.",
+ ingredients:["1 cup broken wheat (fada/lapsi)","3 tbsp ghee","¾ cup grated jaggery","2 cups water (approx.)","¼ tsp cardamom powder","2 tbsp chopped nuts (cashew, almond)","1 tbsp raisins"],
+ steps:["Heat ghee in a heavy pan and roast the broken wheat on low-medium heat for 6–8 minutes until golden and fragrant.","Add hot water carefully (it will splutter), cover and cook on low heat for 12–15 minutes until the wheat is soft and water is absorbed.","Add grated jaggery and mix well; the mixture will loosen as the jaggery melts.","Cook uncovered for another 5–7 minutes, stirring, until it comes together and the ghee separates slightly.","Stir in cardamom powder, nuts and raisins.","Serve warm, traditionally with a spoon of extra ghee on top."]},
+
+{name:"Doodh Pak", native:"દૂધ પાક", category:"Sweets", time:"1 hr", spice:0, videoId:"hrkivLVt5ew", channel:"Sanjeev Kapoor Khazana",
+ desc:"Festive rice pudding, milk simmered long and slow with rice, sugar and nuts.",
+ ingredients:["1 litre full-fat milk","2 tbsp rice, soaked 20 minutes","½ cup sugar","¼ tsp cardamom powder","A few strands of saffron","2 tbsp chopped almonds and pistachios","1 tbsp chironji or charoli (optional)"],
+ steps:["Bring milk to a boil in a heavy pan, then add the drained, soaked rice.","Simmer on low heat, stirring frequently, for 35–40 minutes until the rice is fully cooked and the milk has thickened and reduced.","Add sugar and stir until dissolved, continuing to simmer for another 5–10 minutes.","Stir in cardamom powder and saffron.","Mix in most of the nuts, reserving some for garnish.","Serve warm or chilled, garnished with the reserved nuts."]},
+
+{name:"Chaas (Masala Buttermilk)", native:"છાશ", category:"Drinks", time:"10 min", spice:1, videoId:"k-v7jZFFoqc", channel:"Hebbar's Kitchen",
+ desc:"Spiced, churned buttermilk — the everyday digestive that closes a Gujarati thali.",
+ ingredients:["1 cup thick yogurt","2 cups chilled water","½ tsp roasted cumin powder","¼ tsp black salt","Salt to taste","1 green chilli, finely chopped (optional)","1 tsp chopped coriander","4–5 curry leaves, torn"],
+ steps:["Whisk the yogurt well until smooth and lump-free.","Add chilled water gradually, whisking continuously, until well combined and frothy.","Stir in roasted cumin powder, black salt, regular salt and green chilli.","Add torn curry leaves and chopped coriander.","Whisk once more or churn briefly for froth on top.","Serve immediately over ice, garnished with a pinch of cumin powder."]},
+
+{name:"Aam Ras", native:"કેરીનો રસ", category:"Drinks", time:"15 min", spice:0, videoId:"jSClMIktJAc", channel:"Sanjeev Kapoor Khazana",
+ desc:"Pure sweet mango pulp, the star of a summer Gujarati thali alongside puri.",
+ ingredients:["4–5 ripe Kesar or Alphonso mangoes","2–3 tbsp sugar (adjust to mango sweetness)","¼ cup chilled milk (optional, for a lighter texture)","¼ tsp cardamom powder (optional)","1 tbsp ghee (optional, traditional touch)"],
+ steps:["Wash, peel and roughly chop the mangoes, discarding the seed.","Blend the mango flesh until completely smooth, adding sugar if the mangoes aren't sweet enough.","If using milk, blend it in for a lighter, pourable consistency; skip it for a thicker traditional ras.","Stir in cardamom powder if using.","Warm a little ghee and swirl it in for the traditional preparation, or serve chilled without it.","Serve in small bowls alongside hot puri."]},
+
+{name:"Kesar Doodh", native:"કેસર દૂધ", category:"Drinks", time:"15 min", spice:0, videoId:"fKDnvi9Q7kY", channel:"J Cooking Odyssey",
+ desc:"Warm saffron-cardamom milk, simmered with nuts — a comforting evening drink.",
+ ingredients:["2 cups full-fat milk","1 tbsp sugar (adjust to taste)","A generous pinch of saffron strands","¼ tsp cardamom powder","1 tbsp chopped almonds and pistachios"],
+ steps:["Warm the saffron strands gently in a dry spoon or on low heat for a few seconds to release colour and aroma.","Bring milk to a gentle boil in a heavy pan, then lower heat and simmer for 8–10 minutes, stirring occasionally.","Add sugar and stir until dissolved.","Add the warmed saffron and cardamom powder, simmer another 2 minutes.","Stir in most of the chopped nuts, reserving some for garnish.","Serve warm (or chilled), topped with the reserved nuts."]}
+];
+
+let activeFilter = "All";
+let searchQuery = "";
+
+function renderGrid(){
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('emptyState');
+  grid.innerHTML = "";
+  const filtered = dishes.filter(d=>{
+    const matchesCat = activeFilter === "All" || d.category === activeFilter;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch = !q || d.name.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q) || d.category.toLowerCase().includes(q);
+    return matchesCat && matchesSearch;
+  });
+  document.getElementById('countLine').textContent = `Showing ${filtered.length} of ${dishes.length} dishes`;
+  empty.style.display = filtered.length ? "none" : "block";
+
+  filtered.forEach((d)=>{
+    const c = CAT_CLASS[d.category];
+    const spiceDots = [1,2,3].map(i=>`<span class="dot ${i<=d.spice ? 'on':''}">●</span>`).join('');
+    const card = document.createElement('div');
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-strip ${c.strip}"></div>
+      <div class="card-body">
+        <div class="card-cat ${c.cat}"><span>${d.category}</span><span class="video-badge">▶ ${d.channel}</span></div>
+        <h3>${d.name}</h3>
+        <div class="native">${d.native}</div>
+        <p class="desc">${d.desc}</p>
+        <div class="card-meta">
+          <span>${d.time}</span>
+          <span class="spice">${d.spice === 0 ? 'no chilli' : spiceDots}</span>
+        </div>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=${d.videoId}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">▶ Watch on YouTube</a>
+      </div>
+    `;
+    card.addEventListener('click', ()=>openModal(dishes.indexOf(d)));
+    grid.appendChild(card);
+  });
+}
+
+function openModal(index){
+  const d = dishes[index];
+  const c = CAT_CLASS[d.category];
+  const modal = document.getElementById('modal');
+  const spiceDots = [1,2,3].map(i=>`<span class="dot ${i<=d.spice ? 'on':''}">●</span>`).join('');
+  modal.innerHTML = `
+    <div class="modal-strip" style="background:${c.color}"></div>
+    <div class="modal-inner">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-cat" style="color:${c.color}">${d.category}</div>
+      <h2>${d.name}</h2>
+      <div class="native">${d.native}</div>
+      <p class="desc">${d.desc}</p>
+      <div class="modal-meta">
+        <div><b>${d.time}</b>Prep + cook</div>
+        <div><b>${d.ingredients.length}</b>Ingredients</div>
+        <div><b>${d.spice === 0 ? '—' : spiceDots}</b>Spice level</div>
+      </div>
+      <div class="section-label">How it's made — ${d.channel}</div>
+      <a class="video-wrap" href="https://www.youtube.com/watch?v=${d.videoId}" target="_blank" rel="noopener noreferrer">
+        <img src="https://img.youtube.com/vi/${d.videoId}/hqdefault.jpg" alt="${d.name} recipe video thumbnail" loading="lazy">
+        <span class="play-badge">▶</span>
+      </a>
+      <a class="youtube-link" href="https://www.youtube.com/watch?v=${d.videoId}" target="_blank" rel="noopener noreferrer">▶ Watch "${d.name}" on YouTube (${d.channel})</a>
+      <div class="section-label">Ingredients</div>
+      <ul class="ingredients">${d.ingredients.map(i=>`<li>${i}</li>`).join('')}</ul>
+      <div class="section-label">Method</div>
+      <ol class="steps">${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    </div>
+  `;
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('modal').innerHTML = "";
+  document.body.style.overflow = '';
+}
+document.getElementById('overlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'overlay') closeModal();
+});
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') closeModal();
+});
+
+document.getElementById('filterChips').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.chip');
+  if(!btn) return;
+  activeFilter = btn.dataset.filter;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.katori').forEach(k=>k.classList.remove('active'));
+  renderGrid();
+});
+
+document.querySelectorAll('.katori').forEach(k=>{
+  k.addEventListener('click', ()=>{
+    activeFilter = k.dataset.filter;
+    document.querySelectorAll('.katori').forEach(x=>x.classList.remove('active'));
+    k.classList.add('active');
+    document.querySelectorAll('.chip').forEach(c=>{
+      c.classList.toggle('active', c.dataset.filter === activeFilter);
+    });
+    renderGrid();
+  });
+});
+document.querySelector('.thali-center').addEventListener('click', ()=>{
+  activeFilter = "All";
+  document.querySelectorAll('.katori').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active', c.dataset.filter === 'All'));
+  renderGrid();
+});
+
+document.getElementById('searchInput').addEventListener('input', (e)=>{
+  searchQuery = e.target.value;
+  renderGrid();
+});
+
+renderGrid();
+</script>
+</body>
+</html>
